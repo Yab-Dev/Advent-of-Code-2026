@@ -1,6 +1,9 @@
 #include "../HelperHeaders/puzzleInput.hpp"
+#include "../HelperHeaders/commandLine.hpp"
 
 #include <iostream>
+#include <sstream>
+#include <unordered_map>
 
 enum INSTRUCTION
 {
@@ -21,11 +24,32 @@ INSTRUCTION GetInstruction(const char step)
   }
 }
 
+std::string RearrangeProgram(std::string& program)
+{
+  std::stringstream newProgram;
+  std::unordered_map<char, int> instructionFrequency;
+
+  for (int i = 0; i < program.size(); i++)
+  {
+    instructionFrequency[program[i]]++;
+  }
+  
+  newProgram << std::string(instructionFrequency['r'], 'r');
+  newProgram << std::string(instructionFrequency['v'], 'v');
+  newProgram << std::string(instructionFrequency['b'], 'b');
+  newProgram << std::string(instructionFrequency['g'], 'g');
+  newProgram << std::string(instructionFrequency['y'], 'y');
+  newProgram << std::string(instructionFrequency['o'], 'o');
+
+  return newProgram.str();
+}
+
 int main(int argc, char* argv[])
 {
-  if (argc != 2) return -1;
+  if (argc < 2) return -1;
 
   std::string program = ReadPuzzleInput<std::string>(argv[1])[0];
+  if (ContainsArgument(argc, argv, "--rearrange")) program = RearrangeProgram(program);
   int totalDistance = 0;
   INSTRUCTION current = R;
 
