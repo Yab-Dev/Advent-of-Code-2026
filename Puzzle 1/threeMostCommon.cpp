@@ -24,14 +24,23 @@ int main(int argc, char* argv[])
   std::sort(pairs.begin(), pairs.end(), [](const auto& a, const auto& b) { return a.second > b.second; });
 
   std::cout << "Top 3 values in order:\n";
-  int multipliedValues = 1;
+  int multipliedTopValues = 1;
   for (int i = 0; i < 3; i++)
   {
     std::cout << pairs[i].first << ": " << pairs[i].second << "\n";
-    multipliedValues *= pairs[i].first;
+    multipliedTopValues *= pairs[i].first;
   }
+  std::cout << "Top 3 values multiplied: " << multipliedTopValues << "\n\n";
 
-  std::cout << "Top 3 values multiplied: " << multipliedValues;
+  std::cout << "Bottom 3 values in order:\n";
+  int multipliedBotValues = 1;
+  for (int i = 0; i < 3; i++)
+  {
+    int index = pairs.size() - i - 1;
+    std::cout << pairs[index].first << ": " << pairs[index].second << "\n";
+    multipliedBotValues *= pairs[index].first;
+  }
+  std::cout << "Bottom 3 values multiplied: " << multipliedBotValues << "\n\n";
 
   return 0;
 }
