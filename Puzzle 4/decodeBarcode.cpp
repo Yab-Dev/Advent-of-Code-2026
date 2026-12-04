@@ -1,6 +1,8 @@
 #include "../HelperHeaders/puzzleInput.hpp"
+#include "../HelperHeaders/commandLine.hpp"
 
 #include <iostream>
+#include <sstream>
 
 int DecodeBarcode(const std::string& barcode)
 {
@@ -36,9 +38,23 @@ int main(int argc, char* argv[])
   auto barcodes = ReadPuzzleInput<std::string>(argv[1]);
   int totalInstructions = 0;
 
-  for (int i = 0; i < barcodes.size(); i++)
+  if (ContainsArgument(argc, argv, "--combine"))
   {
-    totalInstructions += DecodeBarcode(barcodes[i]);
+    std::stringstream combinedBarcodes;
+
+    for (int i = 0; i < barcodes.size(); i++)
+    {
+      combinedBarcodes << barcodes[i];
+    }
+
+    totalInstructions = DecodeBarcode(combinedBarcodes.str());
+  }
+  else
+  {
+    for (int i = 0; i < barcodes.size(); i++)
+    {
+      totalInstructions += DecodeBarcode(barcodes[i]);
+    }
   }
 
   std::cout << "Minumum Number of Instructions: " << totalInstructions << "\n";
