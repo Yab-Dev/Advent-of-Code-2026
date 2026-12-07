@@ -1,0 +1,65 @@
+#include "../HelperHeaders/puzzleInput.hpp"
+
+#include <iostream>
+#include <unordered_map>
+#include <unordered_set>
+#include <sstream>
+#include <algorithm>
+
+std::unordered_map<int, std::unordered_set<int>> GetGrid(std::vector<std::string> input)
+{
+  std::unordered_map<int, std::unordered_set<int>> grid;
+
+  for (int i = 0; i < input.size(); i++)
+  {
+    std::stringstream firstNumberStream;
+    int charIndex = 0;
+    for (charIndex = 0; input[i][charIndex] != '-'; charIndex++)
+    {
+      firstNumberStream << input[i][charIndex];
+    }
+    int firstNumber = std::stoi(firstNumberStream.str());
+    charIndex++;
+
+    while (charIndex <= input[i].size())
+    {
+      std::stringstream secondNumberStream;
+      for (charIndex; input[i][charIndex] != ',' && charIndex < input[i].size(); charIndex++)
+      {
+        secondNumberStream << input[i][charIndex];
+      }
+      int secondNumber = std::stoi(secondNumberStream.str());
+      charIndex++;
+
+      grid[firstNumber].insert(secondNumber);
+      grid[secondNumber].insert(firstNumber);
+    }
+  }
+
+  return grid;
+}
+
+int main(int argc, char* argv[])
+{
+  if (argc < 2) return -1;
+
+  auto tangledLights = ReadPuzzleInput<std::string>(argv[1]);
+  auto grid = GetGrid(tangledLights);
+
+  std::vector<std::pair<int, std::unordered_set<int>>> pairs(grid.begin(), grid.end());
+
+  std::sort(pairs.begin(), pairs.end(), [](const auto& a, const auto& b) { return a.second.size() < b.second.size(); });
+
+  std::vector<int> cornerTiles;
+  std::cout << "CORNERS: \n";
+  for (int i = 0; i < 4; i++)
+  {
+    std::cout << pairs[i].first << ": ";
+    std::cout << pairs[i].second.size();
+    std::cout << '\n';
+
+    cornerTiles.push_back(pairs[i].first);
+  }
+
+  std::unordered_set<int> visitedTiles;
+}
