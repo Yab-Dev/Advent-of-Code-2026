@@ -167,15 +167,15 @@ std::pair<int, int> GetLocationCoordinates(const std::string &locationName,
 
 int main(int argc, char* argv[])
 {
-  if (argc < 2) return -1;
+  if (argc < 3) return -1;
 
   auto instructions = ReadPuzzleInput<std::string>(argv[1]);
   std::unordered_map<std::string, int> locationIndexes = GetLocationIndexes(instructions);
   std::unordered_map<std::string, std::pair<int, int>> knownLocations;
 
-  std::pair<int, int> shovelLocation = GetLocationCoordinates("SHOVEL", instructions, locationIndexes, knownLocations);
+  std::pair<int, int> shovelLocation = GetLocationCoordinates(argv[2], instructions, locationIndexes, knownLocations);
 
-  std::cout << "Shovel Location: " << shovelLocation.first << ", " << shovelLocation.second << "\n";
+  std::cout << "Location: " << shovelLocation.first << ", " << shovelLocation.second << "\n";
 
   return 0;
 }
